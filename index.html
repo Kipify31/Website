@@ -1,0 +1,218 @@
+
+
+---
+
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amor — Johnathan & Luiza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: linear-gradient(135deg, #ff7eb3, #65c7f7);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5em;
+      margin-top: 40px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .poem {
+      max-width: 800px;
+      margin: 30px auto;
+      background: rgba(255,255,255,0.15);
+      padding: 25px;
+      border-radius: 16px;
+      line-height: 1.8;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .audio-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.4);
+      padding: 12px 24px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+    .audio-bar button {
+      background: #ff4d88;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+    }
+    .audio-bar button:hover {
+      filter: brightness(1.1);
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: #ff4d88;
+      transform: rotate(-45deg);
+      animation: float 12s linear infinite;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: #ff4d88;
+      border-radius: 50%;
+    }
+    .heart::before { top: -15px; left: 0; }
+    .heart::after { left: 15px; top: 0; }
+    @keyframes float {
+      0% { bottom: -10%; opacity: 0; }
+      10% { opacity: 1; }
+      100% { bottom: 110%; opacity: 0; }
+    }
+    .photo {
+      display: none;
+      margin: 20px auto;
+      max-width: 400px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .photo img {
+      width: 100%;
+      display: block;
+    }
+    .caption {
+      background: rgba(0,0,0,0.5);
+      padding: 8px;
+      font-size: 14px;
+    }
+    footer {
+      margin: 40px 0;
+      opacity: 0.9;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.5em;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    /* Estrelas no fundo */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <h1>Para Luiza — Amor que ilumina</h1>
+
+  <div class="poem">
+    A noite, Quando a noite cai, o sentimento do escuro chega, o brilho das estrelas refletem nos meus olhos...
+    <br><br>
+    (Feito Por Johnathan Garcia.)
+  </div>
+
+  <div class="poem">
+    Veja o sol dessa manhã tão cinza<br>
+    A tempestade que chega é da cor dos teus olhos<br>
+    Castanhos...<br>
+    Somos tão jovens
+  </div>
+
+  <!-- Música: começa mutada -->
+  <audio id="bgAudio" autoplay loop muted>
+    <source src="musica.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <!-- Botão para ativar música -->
+  <div class="audio-bar">
+    <button id="playBtn">💖 Ativar Música</button>
+  </div>
+
+  <!-- Foto especial de vocês dois -->
+  <div class="heart" id="specialHeart" style="top: 60vh; left: 45vw;"></div>
+  <div class="photo" id="fotoEspecial">
+    <img src="foto-nossa.jpg" alt="Foto nossa">
+    <div class="caption">Nosso amor em um só olhar 💫</div>
+  </div>
+
+  <!-- Outras fotos reveladas pelos corações -->
+  <div class="photo" id="foto1"><img src="foto1.jpg" alt="Foto 1"><div class="caption">Seu sorriso ilumina minha noite.</div></div>
+  <div class="photo" id="foto2"><img src="foto2.jpg" alt="Foto 2"><div class="caption">Cada olhar, um universo.</div></div>
+  <div class="photo" id="foto3"><img src="foto3.jpg" alt="Foto 3"><div class="caption">Amor que pulsa forte.</div></div>
+
+  <footer>
+    Feito com amor por Johnathan Garcia 💫
+  </footer>
+
+  <script>
+    const audio = document.getElementById('bgAudio');
+    const playBtn = document.getElementById('playBtn');
+    playBtn.addEventListener('click', () => {
+      audio.muted = false;
+      audio.play();
+      playBtn.textContent = '⏸ Pausar Música';
+      playBtn.onclick = () => {
+        if (audio.paused) {
+          audio.play();
+          playBtn.textContent = '⏸ Pausar Música';
+        } else {
+          audio.pause();
+          playBtn.textContent = '▶️ Tocar Música';
+        }
+      };
+    });
+
+    // Coração especial revela a foto de vocês dois
+    document.getElementById('specialHeart').addEventListener('click', () => {
+      document.getElementById('fotoEspecial').style.display = 'block';
+    });
+
+    // Corações flutuantes que revelam outras fotos
+    function createHeart(i) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (8 + Math.random()*5) + 's';
+      heart.addEventListener('click', () => {
+        const foto = document.getElementById('foto' + ((i % 3) + 1));
+        if (foto) foto.style.display = 'block';
+      });
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 15000);
+    }
+    setInterval(() => createHeart(Math.floor(Math.random()*10)), 1200);
+  </script>
+</body>
+</html>
+```
+
+---
+
+
